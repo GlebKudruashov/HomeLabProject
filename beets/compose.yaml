@@ -3,6 +3,8 @@ services:
     build: .
     image: local/beets:2.14.1
     container_name: beets
+    user: "1000:1000"
+    network_mode: host
     env_file:
       - .env
     volumes:
@@ -10,8 +12,6 @@ services:
       - /srv/media/music:/music
       - /srv/media/inbox:/downloads
     restart: unless-stopped
-    networks:
-      - homelab_net
-networks:
-  homelab_net:
-      external: true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8

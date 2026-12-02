@@ -3,7 +3,7 @@ services:
     image: deluan/navidrome:latest
     container_name: navidrome
     environment:
-      ND_SCANSCHEDULE: 1h
+      ND_SCANSCHEDULE: 5m
       ND_LOGLEVEL: info
     volumes:
       - /srv/media/music:/music:ro

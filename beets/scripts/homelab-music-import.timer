@@ -1,0 +1,10 @@
+[Unit]
+Description=Run HomeLab music import every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+Unit=homelab-music-import.service
+
+[Install]
+WantedBy=timers.target

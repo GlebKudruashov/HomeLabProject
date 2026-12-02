@@ -7,7 +7,7 @@ services:
       - .env
     volumes:
       - ./data:/data
-      - /srv/media/music:/meaid/music
+      - /srv/media/music:/music
 
     networks:
       - homelab_net
