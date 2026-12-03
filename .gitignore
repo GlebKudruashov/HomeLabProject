@@ -14,3 +14,5 @@ pi-hole/etc-dnsmasq.d/
 *.crt
 *.p12
 
+**/runner-data/
+**/cache/
