@@ -16,3 +16,9 @@ pi-hole/etc-dnsmasq.d/
 
 **/runner-data/
 **/cache/
+
+# Syncthing config, keys and sync data
+**/syntching/config/
+**/syntching/sync/
+**/syncthing/config/
+**/syncthing/sync/
