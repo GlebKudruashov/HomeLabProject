@@ -1,0 +1,12 @@
+services:
+  sing-box:
+    image: ghcr.io/sagernet/sing-box:latest
+    container_name: sing-box
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./config.json:/etc/sing-box/config.json:ro
+      - ./certs:/etc/sing-box/certs:ro
+    command: run -c /etc/sing-box/config.json
