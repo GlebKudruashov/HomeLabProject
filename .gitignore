@@ -22,3 +22,11 @@ pi-hole/etc-dnsmasq.d/
 **/syntching/sync/
 **/syncthing/config/
 **/syncthing/sync/
+
+# sing-box VPN keys and secrets
+**/sing-box/certs/
+**/sing-box/config.json
+
+# sing-box VPN keys and secrets
+**/sing-box/certs/
+**/sing-box/config.json
