@@ -1,0 +1,89 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "pihole",
+        "server": "192.168.31.79"
+      }
+    ]
+  },
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "wg-bridge",
+      "address": ["10.10.0.2/24"],
+      "private_key": "HOMELAB_PRIVATE_KEY",
+      "peers": [
+        {
+          "address": "BORDER_PUBLIC_IP",
+          "port": 51820,
+          "public_key": "BORDER_PUBLIC_KEY",
+          "allowed_ips": ["10.10.0.0/24"],
+          "persistent_keepalive_interval": 25
+        }
+      ]
+    }
+  ],
+  "inbounds": [
+    {
+      "type": "trojan",
+      "tag": "trojan-in",
+      "listen": "::",
+      "listen_port": 8443,
+      "users": [
+        {
+          "name": "glebkudr",
+          "password": "LOCAL_TROJAN_PASSWORD"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "homelab.vpn",
+        "certificate_path": "/etc/sing-box/certs/vpn.crt",
+        "key_path": "/etc/sing-box/certs/vpn.key"
+      }
+    },
+    {
+      "type": "socks",
+      "tag": "socks-local",
+      "listen": "0.0.0.0",
+      "listen_port": 1080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "trojan",
+      "tag": "border-out",
+      "server": "BORDER_PUBLIC_IP",
+      "server_port": 8443,
+      "password": "BORDER_TROJAN_PASSWORD",
+      "tls": {
+        "enabled": true,
+        "server_name": "homelab.vpn",
+        "certificate_path": "/etc/sing-box/certs/vpn.crt"
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "inbound": "socks-local",
+        "outbound": "border-out"
+      }
+    ],
+    "final": "direct"
+  }
+}
