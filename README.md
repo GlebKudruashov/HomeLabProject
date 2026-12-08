@@ -1,6 +1,6 @@
 # 🏠 HomeLab Infrastructure
 
-Персональная серверная инфраструктура (**HomeLab**) на базе **Debian Linux**, построенная по принципу *Infrastructure as Code* с использованием **Docker Compose**. Проект создан для отработки навыков системного администрирования, построения отказоустойчивых сетей, мониторинга и обеспечения информационной безопасности.
+Персональная гибридная серверная инфраструктура (**HomeLab**) на базе **Debian Linux** и пограничного **Border VPS (Ubuntu 24.04)**, построенная по принципу *Infrastructure as Code* с использованием **Docker Compose**. Проект создан для отработки навыков системного администрирования, построения отказоустойчивых гибридных сетей (обход CGNAT), мониторинга, CI/CD-автоматизации и обеспечения информационной безопасности.
 
 ---
 
@@ -8,65 +8,65 @@
 
 ```mermaid
 flowchart TD
-    subgraph ClientDevices ["📱 Клиентские устройства (LAN / VPN)"]
-        Phone["Смартфон / Ноутбук"]
-        Remote["Удалённый доступ (NetBird Mesh VPN)"]
+    subgraph Clients ["📱 Клиентские устройства (LAN / Внешние сети)"]
+        Laptop["Ноутбук Fedora (Throne / Split Tunneling)"]
+        Phone["Смартфон Android (sing-box)"]
     end
 
-    Router["🌐 Роутер Redmi (192.168.31.1)<br/>Шлюз + перенаправление DNS"]
+    subgraph BorderVPS ["🛡️ Пограничный шлюз — Border VPS (Ubuntu 24.04)"]
+        BorderSB["🌐 sing-box Gateway (:8443 Trojan+TLS / :51820 WG)<br/>UFW + Fail2Ban + SSH Hardening"]
+    end
 
-    subgraph Server ["🖥️ HomeLab Server — Debian (192.168.31.79)"]
-        PiHole["🛡️ Pi-hole (DNS Server :53)<br/>Фильтрация рекламы + Local DNS (*.homelab.*)"]
+    Router["📡 Роутер (192.168.31.1)<br/>NAT / CGNAT провайдера"]
+
+    subgraph HomeServer ["🖥️ HomeLab Server — Debian (192.168.31.79)"]
+        HomeSB["🚇 sing-box Bridge<br/>WireGuard-мост (10.10.0.2) + SOCKS5 (:1080)"]
+        PiHole["🛡️ Pi-hole (DNS :53)<br/>Фильтрация рекламы + Local DNS (*.homelab)"]
         NPM["🔀 Nginx Proxy Manager (:80 / :443)<br/>Reverse Proxy + Local SSL/TLS (mkcert CA)"]
 
-        subgraph CoreServices ["⚙️ Инфраструктура и безопасность"]
+        subgraph CoreServices ["⚙️ Инфраструктура и DevOps"]
             Vault["🔐 Vaultwarden<br/>Менеджер паролей"]
             Homarr["📊 Homarr<br/>Единый дашборд"]
-            NetBird["🕸️ NetBird Client<br/>WireGuard Mesh VPN"]
+            Forgejo["🦊 Forgejo + Renovate<br/>Self-hosted Git и автообновления"]
         end
 
-        subgraph Monitoring ["📈 Мониторинг и логирование"]
+        subgraph Monitoring ["📈 Мониторинг, алертинг и логи"]
             Prom["🔥 Prometheus<br/>Сбор метрик"]
             NodeExp["📡 Node Exporter<br/>Метрики хоста"]
-            Grafana["📉 Grafana<br/>Визуализация"]
+            Grafana["📉 Grafana<br/>Дашборды и графики"]
+            Kuma["💓 Uptime Kuma<br/>Мониторинг доступности"]
+            TgBot["🤖 Telegram Monitor Bot<br/>Статусы Kuma, ресурсы и Docker"]
             Dozzle["📜 Dozzle<br/>Real-time логи Docker"]
         end
 
         subgraph StorageMedia ["💾 Хранение данных и медиа"]
             Samba["📁 Samba<br/>Сетевая шара (SMB)"]
-            Syncthing["🔄 Syncthing<br/>P2P синхронизация"]
+            Syncthing["🔄 Syncthing<br/>P2P синхронизация (Obsidian)"]
             Copyparty["🗂️ Copyparty<br/>Веб-файловый менеджер"]
             Media["🎵 Navidrome + Beets<br/>Медиасервер и теггер"]
         end
     end
 
-    Phone -->|"1. DNS-запрос"| Router
-    Router -->|"2. Пересылка DNS"| PiHole
-    PiHole -.->|"3. Локальный IP (192.168.31.79)"| Phone
-    Phone -->|"4. HTTPS-трафик (TLS)"| NPM
-    Remote -.->|"Зашифрованный туннель"| NetBird
+    Laptop & Phone -->|"1. Trojan + TLS (:8443)"| BorderSB
+    BorderSB <-->|"2. WireGuard-мост (10.10.0.0/24)"| HomeSB
+    HomeSB -->|"3. Запросы в LAN (192.168.31.0/24)"| NPM
+    HomeSB -->|"4. SOCKS5 (:1080) для сервисов"| TgBot
 
-    NPM --> Vault
-    NPM --> Homarr
-    NPM --> Grafana
-    NPM --> Dozzle
-    NPM --> Media
-    NPM --> Copyparty
-
-    NodeExp --> Prom
-    Prom --> Grafana
+    Router --> PiHole
+    NPM --> Vault & Homarr & Forgejo & Grafana & Kuma & Dozzle & Media & Copyparty
+    NodeExp --> Prom --> Grafana
+    Kuma --> TgBot
 ```
 
 ---
 
 ## 🛠️ Стек технологий
 
-* **ОС и виртуализация:** Debian Linux (Trixie), Docker, Docker Compose
-* **Сети и проксирование:** Nginx Proxy Manager, Pi-hole (DNS), NetBird (Mesh VPN)
-* **Безопасность и PKI:** Локальный центр сертификации (`mkcert` / OpenSSL SAN), Vaultwarden (Bitwarden-совместимый сервер), изоляция Docker-сетей
-* **Мониторинг и Observability:** Prometheus, Node Exporter, Grafana, Dozzle
-* **Хранилище и синхронизация:** Samba (SMB), Syncthing, Copyparty
-* **Медиа-сервисы:** Navidrome, Beets
+* **ОС и контейнеризация:** Debian Linux (Trixie), Ubuntu 24.04 LTS (Border VPS), Docker, Docker Compose
+* **Сети, VPN и маршрутизация:** `sing-box` (Trojan + TLS, встроенный WireGuard-мост `10.10.0.0/24`, Split Tunneling), Nginx Proxy Manager, Pi-hole (DNS)
+* **Безопасность и PKI:** Локальный центр сертификации (`mkcert` CA с SAN), Vaultwarden, Hardening пограничного VPS (`UFW`, `Fail2Ban`, SSH на нестандартном порту строго по `ed25519`-ключам)
+* **Мониторинг и Observability:** Prometheus, Node Exporter, Grafana, Uptime Kuma, кастомный Python Telegram-бот (`python-telegram-bot` + Docker SDK), Dozzle
+* **DevOps и хранение данных:** Forgejo (self-hosted Git) + Renovate Bot, Samba (SMB), Syncthing, Copyparty, Navidrome, Beets
 
 ---
 
@@ -74,40 +74,39 @@ flowchart TD
 
 | Категория | Сервис | Назначение | Локальный домен |
 | :--- | :--- | :--- | :--- |
-| **Сеть и доступ** | **Pi-hole** | Локальный DNS-сервер и блокировка рекламы/трекеров на уровне всей сети | `homelab.pihole` |
-| **Сеть и доступ** | **Nginx Proxy Manager** | Обратный прокси (Reverse Proxy) и терминация SSL/TLS | `homelab.npm` |
-| **Сеть и доступ** | **NetBird** | Защищённый Mesh-VPN (на базе WireGuard) для доступа к лабе извне | — |
+| **Сеть и туннели** | **sing-box (Home + Border)** | Единый VPN-шлюз (Trojan+TLS), WireGuard-мост для обхода CGNAT и локальный SOCKS5 | — |
+| **Сеть и прокси** | **Pi-hole** | Локальный DNS-сервер и блокировка рекламы/трекеров на уровне сети | `homelab.pihole` |
+| **Сеть и прокси** | **Nginx Proxy Manager** | Обратный прокси (Reverse Proxy) и терминация SSL/TLS | `homelab.npm` |
 | **Безопасность** | **Vaultwarden** | Self-hosted сервер для хранения паролей и 2FA-токенов | `homelab.vault` |
-| **Управление** | **Homarr** | Стартовый дашборд с быстрым доступом ко всем сервисам и виджетами | `homelab.local` |
-| **Мониторинг** | **Prometheus** | Сбор и хранение time-series метрик с хоста и сервисов | `homelab.prometheus` |
-| **Мониторинг** | **Node Exporter** | Экспорт аппаратных метрик Debian-сервера (CPU, RAM, Disk, Network) | `homelab.exporter` |
-| **Мониторинг** | **Grafana** | Дашборды визуализации состояния сервера и алертинг | `homelab.grafana` |
+| **DevOps / Git** | **Forgejo** | Локальный Git-хостинг с автоматическим обновлением зависимостей (Renovate) | `homelab.git` |
+| **Управление** | **Homarr** | Стартовый дашборд с быстрым доступом ко всем сервисам | `homelab.homarr` |
+| **Мониторинг** | **Uptime Kuma** | Проверка доступности сервисов, сертификатов и аптайма | `homelab.uptime-kuma` |
+| **Мониторинг** | **Telegram Monitor Bot** | Бот на Python для опроса Uptime Kuma, ресурсов хоста и состояния Docker | — |
+| **Мониторинг** | **Prometheus & Grafana** | Сбор time-series метрик (`Node Exporter`) и визуализация нагрузки сервера | `homelab.grafana` |
 | **Логирование** | **Dozzle** | Веб-интерфейс для просмотра логов всех Docker-контейнеров в реальном времени | `homelab.dozzle` |
-| **Файлы** | **Samba** | Локальное сетевое хранилище для обмена файлами между устройствами | `\\192.168.31.79` |
-| **Файлы** | **Syncthing** | Непрерывная P2P-синхронизация директорий между ПК и сервером | `homelab.sunc` |
-| **Файлы** | **Copyparty** | Лёгкий веб-сервер для загрузки и раздачи файлов по HTTP/HTTPS | `homelab.upload` |
+| **Файлы и заметки** | **Syncthing / Samba / Copyparty** | Синхронизация базы Obsidian, SMB-шара и веб-файловый менеджер | `homelab.sync` / `.upload` |
 | **Медиа** | **Navidrome / Beets** | Стриминговый аудиосервер и автоматический каталогизатор музыки | `homelab.navidrome` |
 
 ---
 
 ## 🔒 Безопасность и управление конфигурациями
 
-* **Шифрование внутреннего трафика:** Все веб-интерфейсы доступны по `HTTPS`. Выпущен собственный корневой центр сертификации (`mkcert CA`), добавленный в доверенные хранилища клиентских устройств.
-* **Защита чувствительных данных:** Все пароли, токены и секреты вынесены в `.env`-файлы и исключены из индексации Git.
-* **Изоляция данных:** Персистентные данные контейнеров (`vw-data/`, `data/`, базы SQLite, SSL-ключи) строго изолированы через `.gitignore` — в репозитории хранится только декларативное описание инфраструктуры.
+* **Защита периметра (Border VPS):** Пограничный узел работает с политикой `UFW default deny incoming` (открыты только нестандартный порт SSH, порт `8443/tcp` для Trojan и `51820/udp` для WireGuard-моста), вход от `root` и аутентификация по паролю полностью отключены.
+* **Собственный центр сертификации (PKI):** Все внутренние сервисы и VPN-туннели защищены TLS-сертификатами, подписанными личным корневым ЦС (`mkcert CA`), установленным в системные хранилища клиентских устройств.
+* **Защита секретов в Git:** Все `.env`-файлы, приватные ключи WireGuard/TLS, токены ботов и персистентные базы данных (`vw-data/`, `etc-pihole/`, `data/`) исключены через `.gitignore`. В репозитории хранятся только декларативные `compose.yaml` и обезличенные шаблоны `*.example.json`.
 
 ---
 
 ## 🚀 Быстрый старт (развёртывание сервиса)
 
-Каждый сервис вынесен в отдельную директорию со своим `compose.yaml` и шаблоном переменных окружения:
+Каждый сервис вынесен в отдельную директорию со своим `compose.yaml` и шаблоном переменных окружения / конфигурации:
 
 ```bash
 # 1. Клонирование репозитория
 git clone https://github.com
 cd HomeLabProject/<имя_сервиса>
 
-# 2. Настройка переменных окружения (при наличии .env.example)
+# 2. Настройка переменных окружения или конфига (при наличии .example)
 cp .env.example .env
 nano .env
 
