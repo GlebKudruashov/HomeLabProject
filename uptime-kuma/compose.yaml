@@ -1,8 +1,22 @@
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:latest
+    image: louislam/uptime-kuma:1
     container_name: uptime-kuma
     restart: unless-stopped
+    extra_hosts:
+      - "homelab.vault:172.18.0.6"
+      - "homelab.grafana:172.18.0.6"
+      - "homelab.git:172.18.0.6"
+      - "homelab.homarr:172.18.0.6"
+      - "homelab.navidrome:172.18.0.6"
+      - "homelab.dozzle:172.18.0.6"
+      - "homelab.sync:172.18.0.6"
+      - "homelab.upload:172.18.0.6"
+      - "homelab.npm:172.18.0.6"
+      - "homelab.prometheus:172.18.0.6"
+      - "homelab.beets:172.18.0.6"
+      - "homelab.tagr:172.18.0.6"
+      - "homelab.pihole:172.18.0.6"
     volumes:
       - ./data:/app/data
       - /var/run/docker.sock:/var/run/docker.sock:ro
