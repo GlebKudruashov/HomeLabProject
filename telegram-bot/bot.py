@@ -1,4 +1,5 @@
 import os
+import asyncio
 import urllib.request
 import base64
 import re
@@ -44,7 +45,7 @@ def get_kuma_status() -> str:
                     lines.append(f"{icon} *{name}*")
 
         if not lines:
-            return "⚠️ Мониторы не найдены в Uptime Kuma (добавьте первый монитор в панели управления)."
+            return "⚠️ Мониторы не найдены в Uptime Kuma."
         return "📊 *Статус сервисов (Uptime Kuma):*\n\n" + "\n".join(sorted(lines))
     except Exception as e:
         return f"❌ Ошибка опроса Uptime Kuma: `{e}`"
@@ -88,6 +89,45 @@ def get_docker_containers() -> str:
         return f"❌ Ошибка чтения Docker: `{e}`"
 
 
+async def watch_docker_events(app: Application):
+    loop = asyncio.get_running_loop()
+
+    def listen():
+        client = docker.from_env()
+        for event in client.events(decode=True):
+            if event.get("Type") != "container":
+                continue
+            action = event.get("Action", "")
+            attrs = event.get("Actor", {}).get("Attributes", {})
+            name = attrs.get("name", "unknown")
+
+            # Игнорируем самого бота, чтобы не зацикливаться при рестарте
+            if name == "telegram-bot":
+                continue
+
+            msg = None
+            if action == "die":
+                exit_code = attrs.get("exitCode", "0")
+                if exit_code != "0":
+                    msg = f"🚨 *Аварийная остановка контейнера!*\nКонтейнер: `{name}`\nКод выхода: `{exit_code}`"
+            elif action == "oom":
+                msg = f"💥 *Нехватка памяти (OOM Kill)!*\nКонтейнер `{name}` был принудительно остановлен ядром."
+            elif action == "health_status: unhealthy":
+                msg = f"⚠️ *Сбой проверки здоровья (Unhealthy)!*\nКонтейнер: `{name}`"
+
+            if msg:
+                asyncio.run_coroutine_threadsafe(
+                    app.bot.send_message(chat_id=ALLOWED_CHAT_ID, text=msg, parse_mode="Markdown"),
+                    loop,
+                )
+
+    await asyncio.to_thread(listen)
+
+
+async def post_init(app: Application):
+    asyncio.create_task(watch_docker_events(app))
+
+
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not is_authorized(update):
         return
@@ -107,7 +147,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 def main():
-    builder = Application.builder().token(BOT_TOKEN)
+    builder = Application.builder().token(BOT_TOKEN).post_init(post_init)
     proxy_url = os.getenv("PROXY_URL", "").strip()
     if proxy_url:
         builder = builder.proxy(proxy_url).get_updates_proxy(proxy_url)

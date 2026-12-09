@@ -30,3 +30,6 @@ pi-hole/etc-dnsmasq.d/
 # sing-box VPN keys and secrets
 **/sing-box/certs/
 **/sing-box/config.json
+sing-box/config.json
+sing-box/certs/
+*.save
