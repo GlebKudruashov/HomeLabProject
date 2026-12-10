@@ -33,3 +33,8 @@ pi-hole/etc-dnsmasq.d/
 sing-box/config.json
 sing-box/certs/
 *.save
+sing-box/phone-border.json
+
+
+crowdsec/webui-data
+crowdsec/data/

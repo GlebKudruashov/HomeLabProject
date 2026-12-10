@@ -1,0 +1,4 @@
+filenames:
+  - /var/log/fail2ban.log
+labels:
+  type: syslog
