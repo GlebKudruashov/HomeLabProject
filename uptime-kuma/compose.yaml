@@ -17,6 +17,7 @@ services:
       - "homelab.beets:172.18.0.6"
       - "homelab.tagr:172.18.0.6"
       - "homelab.pihole:172.18.0.6"
+      - "homelab.crowdsec:172.18.0.6"
     volumes:
       - ./data:/app/data
       - /var/run/docker.sock:/var/run/docker.sock:ro
