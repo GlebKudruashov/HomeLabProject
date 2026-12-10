@@ -4,6 +4,9 @@ services:
     container_name: crowdsec
     restart: unless-stopped
     environment:
+      CONFIG_PROMETHEUS_ENABLED: "true"
+      CONFIG_PROMETHEUS_LISTEN_ADDR: "0.0.0.0"
+      CONFIG_PROMETHEUS_LISTEN_PORT: "6060"
       GID: "1000"
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/sshd"
       CUSTOM_HOSTNAME: "homelab"
@@ -26,6 +29,7 @@ services:
     depends_on:
       - crowdsec
     environment:
+      - CONFIG_INSTANCE_METRICS_URL=http://crowdsec:6060/metrics
       - CROWDSEC_URL=http://crowdsec:8080
       - CROWDSEC_USER=crowdsec-web-ui
       - CROWDSEC_PASSWORD=${CROWDSEC_PASSWORD}
