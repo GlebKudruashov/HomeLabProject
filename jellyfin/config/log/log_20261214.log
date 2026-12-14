@@ -1,0 +1,380 @@
+[2026-12-14 13:24:46.059 +03:00] [INF] [6] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:24:46.402 +03:00] [INF] [11] Jellyfin.Server.ServerSetupApp.SetupServer: Kestrel is listening on "0.0.0.0"
+[2026-12-14 13:24:46.465 +03:00] [INF] [11] Main: Jellyfin version: "12.4.0"
+[2026-12-14 13:24:46.469 +03:00] [INF] [11] Main: Environment Variables: ["[JELLYFIN_FFMPEG, /usr/lib/jellyfin-ffmpeg/ffmpeg]", "[JELLYFIN_WEB_DIR, /jellyfin/jellyfin-web]", "[JELLYFIN_PublishedServerUrl, https://homelab.jellyfin]", "[JELLYFIN_DATA_DIR, /config]", "[JELLYFIN_CONFIG_DIR, /config/config]", "[JELLYFIN_CACHE_DIR, /cache]", "[JELLYFIN_LOG_DIR, /config/log]"]
+[2026-12-14 13:24:46.472 +03:00] [INF] [11] Main: Arguments: ["/jellyfin/jellyfin.dll"]
+[2026-12-14 13:24:46.473 +03:00] [INF] [11] Main: Operating system: "Debian GNU/Linux 13 (trixie)"
+[2026-12-14 13:24:46.473 +03:00] [INF] [11] Main: Architecture: X64
+[2026-12-14 13:24:46.474 +03:00] [INF] [11] Main: 64-Bit Process: True
+[2026-12-14 13:24:46.474 +03:00] [INF] [11] Main: User Interactive: True
+[2026-12-14 13:24:46.474 +03:00] [INF] [11] Main: Processor count: 4
+[2026-12-14 13:24:46.474 +03:00] [INF] [11] Main: Program data path: "/config"
+[2026-12-14 13:24:46.474 +03:00] [INF] [11] Main: Log directory path: "/config/log"
+[2026-12-14 13:24:46.474 +03:00] [INF] [11] Main: Config directory path: "/config/config"
+[2026-12-14 13:24:46.475 +03:00] [INF] [11] Main: Cache path: "/cache"
+[2026-12-14 13:24:46.475 +03:00] [INF] [11] Main: Temp directory path: "/tmp/jellyfin"
+[2026-12-14 13:24:46.475 +03:00] [INF] [11] Main: Web resources path: "/jellyfin/jellyfin-web"
+[2026-12-14 13:24:46.475 +03:00] [INF] [11] Main: Application directory: "/jellyfin/"
+[2026-12-14 13:24:46.481 +03:00] [INF] [11] Jellyfin.Server.Startup: Storage path `"/config/data"` (Fixed) successfully checked with "83.9GiB" free which is over the minimum of "2GiB".
+[2026-12-14 13:24:46.482 +03:00] [INF] [11] Jellyfin.Server.Startup: Storage path `"/cache"` (Fixed) successfully checked with "83.9GiB" free which is over the minimum of "2GiB".
+[2026-12-14 13:24:46.482 +03:00] [INF] [11] Jellyfin.Server.Startup: Storage path `"/config"` (Fixed) successfully checked with "83.9GiB" free which is over the minimum of "2GiB".
+[2026-12-14 13:24:46.529 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:24:46.628 +03:00] [INF] [11] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-12-14 13:24:46.638 +03:00] [INF] [11] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-12-14 13:24:46.640 +03:00] [INF] [11] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-12-14 13:24:46.693 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Initialise Migration service.
+[2026-12-14 13:24:46.695 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: System initialization detected. Seed data. Startup mode is: MediaServer
+[2026-12-14 13:24:48.548 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration 4124c2cd-e939-4ffb-9be9-9b311c413638-"DisableTranscodingThrottling".
+[2026-12-14 13:24:48.554 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration ef103419-8451-40d8-9f34-d1a8e93a1679-"CreateUserLoggingConfigFile".
+[2026-12-14 13:24:48.555 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration 3793eb59-bc8c-456c-8b9f-bd5a62a42978-"MigrateActivityLogDb".
+[2026-12-14 13:24:48.557 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration acbe17b7-8435-4a83-8b64-6fcf162cb9bd-"RemoveDuplicateExtras".
+[2026-12-14 13:24:48.557 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration 5c4b82a2-f053-4009-bd05-b6fcad82f14c-"MigrateUserDb".
+[2026-12-14 13:24:48.558 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration 06387815-c3cc-421f-a888-fb5f9992bea8-"MigrateDisplayPreferencesDb".
+[2026-12-14 13:24:48.558 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration a81f75e0-8f43-416f-a5e8-516ccab4d8cc-"RemoveDownloadImagesInAdvance".
+[2026-12-14 13:24:48.558 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration 5bd72f41-e6f3-4f60-90aa-09869abe0e22-"MigrateAuthenticationDb".
+[2026-12-14 13:24:48.559 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration 615dfa9e-2497-4dbb-a472-61938b752c5b-"FixPlaylistOwner".
+[2026-12-14 13:24:48.559 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration cf6fabc2-9fbe-4933-84a5-ffe52ef22a58-"FixAudioData".
+[2026-12-14 13:24:48.559 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MigrateLibraryDbCompatibilityCheck".
+[2026-12-14 13:24:48.560 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MigrateLibraryDb".
+[2026-12-14 13:24:48.560 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MoveExtractedFiles".
+[2026-12-14 13:24:48.561 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"RefreshInternalDateModified".
+[2026-12-14 13:24:48.561 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MigrateKeyframeData".
+[2026-12-14 13:24:48.562 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MigrateLibraryUserData".
+[2026-12-14 13:24:48.562 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"FixDates".
+[2026-12-14 13:24:48.563 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"ReseedFolderFlag".
+[2026-12-14 13:24:48.563 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"CleanMusicArtist".
+[2026-12-14 13:24:48.563 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MigrateLinkedChildren".
+[2026-12-14 13:24:48.564 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"CleanupOrphanedExtras".
+[2026-12-14 13:24:48.564 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"FixIncorrectOwnerIdRelationships".
+[2026-12-14 13:24:48.565 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"FixLibrarySubtitleDownloadLanguages".
+[2026-12-14 13:24:48.565 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MergeDuplicateMusicArtists".
+[2026-12-14 13:24:48.566 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MergeDuplicatePeople".
+[2026-12-14 13:24:48.566 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"CleanupOrphanedExternalData".
+[2026-12-14 13:24:48.566 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"RefreshCleanNamesAndValues".
+[2026-12-14 13:24:48.567 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"RefreshForcedSortNames".
+[2026-12-14 13:24:48.567 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"RestorePlaylistChildrenFromMetadata".
+[2026-12-14 13:24:48.568 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"RecomputeSeriesPresentationKey".
+[2026-12-14 13:24:48.568 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"ConsolidateLocalizedUserViews".
+[2026-12-14 13:24:48.568 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"EnableLocalSimilarityProviders".
+[2026-12-14 13:24:48.569 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"RepairAlternateVersionLinks".
+[2026-12-14 13:24:48.569 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"StripEmbeddedLinkedChildren".
+[2026-12-14 13:24:48.570 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"HarmonizeConflictingUserData".
+[2026-12-14 13:24:48.570 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"MigrateRatingLevels".
+[2026-12-14 13:24:48.570 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"UpdateNormalizedUsername".
+[2026-12-14 13:24:48.571 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"DisableLegacyAuthorization".
+[2026-12-14 13:24:48.571 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration null-"FixNullEncoderPreset".
+[2026-12-14 13:24:48.572 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration 9b354818-94d5-4b68-ac49-e35cb85f9d84-"CreateNetworkConfiguration".
+[2026-12-14 13:24:48.572 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration a8e61960-7726-4450-8f3d-82c12daabbcb-"MigrateEncodingOptions".
+[2026-12-14 13:24:48.573 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration a6dcacf4-c057-4ef9-80d3-61cef9ddb4f0-"MigrateMusicBrainzTimeout".
+[2026-12-14 13:24:48.573 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration 4fb5c950-1991-11ee-9b4b-0800200c9a66-"MigrateNetworkConfiguration".
+[2026-12-14 13:24:48.573 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Seed migration e73b777d-cd5c-4e71-957a-b86b3660b7cf-"RenameEnableGroupingIntoCollections".
+[2026-12-14 13:24:48.582 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: Migration system initialisation completed.
+[2026-12-14 13:24:48.606 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:24:48.616 +03:00] [INF] [11] Emby.Server.Implementations.ApplicationHost: Loading assemblies
+[2026-12-14 13:24:48.675 +03:00] [INF] [11] Jellyfin.Networking.Manager.NetworkManager: Defined LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-12-14 13:24:48.676 +03:00] [INF] [11] Jellyfin.Networking.Manager.NetworkManager: Defined LAN exclusions: []
+[2026-12-14 13:24:48.679 +03:00] [INF] [11] Jellyfin.Networking.Manager.NetworkManager: Used LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-12-14 13:24:48.682 +03:00] [INF] [11] Jellyfin.Networking.Manager.NetworkManager: Filtered interface addresses: ["127.0.0.1", "172.18.0.22"]
+[2026-12-14 13:24:48.682 +03:00] [INF] [11] Jellyfin.Networking.Manager.NetworkManager: Bind Addresses ["0.0.0.0"]
+[2026-12-14 13:24:48.682 +03:00] [INF] [11] Jellyfin.Networking.Manager.NetworkManager: Remote IP filter is "Allowlist"
+[2026-12-14 13:24:48.683 +03:00] [INF] [11] Jellyfin.Networking.Manager.NetworkManager: Filtered subnets: []
+[2026-12-14 13:24:49.007 +03:00] [INF] [11] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-12-14 13:24:49.007 +03:00] [INF] [11] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-12-14 13:24:49.009 +03:00] [INF] [11] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-12-14 13:24:49.085 +03:00] [INF] [11] Main: Prepare system for possible migrations
+[2026-12-14 13:24:49.150 +03:00] [INF] [11] Main: A migration will attempt to modify the jellyfin.db, will attempt to backup the file now.
+[2026-12-14 13:24:49.178 +03:00] [INF] [11] Main: Jellyfin database has been backed up as "20261214102449"
+[2026-12-14 13:24:49.186 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: There are 56 migrations for stage CoreInitialisation.
+[2026-12-14 13:24:49.188 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20200514181226_AddActivityLog"
+[2026-12-14 13:24:49.251 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20200514181226_AddActivityLog" was successfully applied
+[2026-12-14 13:24:49.253 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20200613202153_AddUsers"
+[2026-12-14 13:24:49.308 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20200613202153_AddUsers" was successfully applied
+[2026-12-14 13:24:49.310 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20200728005145_AddDisplayPreferences"
+[2026-12-14 13:24:49.350 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20200728005145_AddDisplayPreferences" was successfully applied
+[2026-12-14 13:24:49.353 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20200905220533_FixDisplayPreferencesIndex"
+[2026-12-14 13:24:49.369 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20200905220533_FixDisplayPreferencesIndex" was successfully applied
+[2026-12-14 13:24:49.371 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20201004171403_AddMaxActiveSessions"
+[2026-12-14 13:24:49.405 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20201004171403_AddMaxActiveSessions" was successfully applied
+[2026-12-14 13:24:49.408 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20201204223655_AddCustomDisplayPreferences"
+[2026-12-14 13:24:49.484 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20201204223655_AddCustomDisplayPreferences" was successfully applied
+[2026-12-14 13:24:49.489 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20210320181425_AddIndexesAndCollations"
+[2026-12-14 13:24:49.531 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"ImageInfos"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:49.532 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"ImageInfos"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:49.537 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"Permissions"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:49.537 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"Permissions"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:49.539 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"Preferences"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:49.539 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"Preferences"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:49.541 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"Users"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:49.541 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"Users"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:49.560 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20210320181425_AddIndexesAndCollations" was successfully applied
+[2026-12-14 13:24:49.562 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20210407110544_NullableCustomPrefValue"
+[2026-12-14 13:24:49.599 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20210407110544_NullableCustomPrefValue" was successfully applied
+[2026-12-14 13:24:49.601 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20210814002109_AddDevices"
+[2026-12-14 13:24:49.639 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20210814002109_AddDevices" was successfully applied
+[2026-12-14 13:24:49.643 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20221022080052_AddIndexActivityLogsDateCreated"
+[2026-12-14 13:24:49.663 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20221022080052_AddIndexActivityLogsDateCreated" was successfully applied
+[2026-12-14 13:24:49.665 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20230526173516_RemoveEasyPassword"
+[2026-12-14 13:24:49.714 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20230526173516_RemoveEasyPassword" was successfully applied
+[2026-12-14 13:24:49.718 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20230626233818_AddTrickplayInfos"
+[2026-12-14 13:24:49.741 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20230626233818_AddTrickplayInfos" was successfully applied
+[2026-12-14 13:24:49.745 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20230923170422_UserCastReceiver"
+[2026-12-14 13:24:49.766 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20230923170422_UserCastReceiver" was successfully applied
+[2026-12-14 13:24:49.769 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20240729140605_AddMediaSegments"
+[2026-12-14 13:24:49.793 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20240729140605_AddMediaSegments" was successfully applied
+[2026-12-14 13:24:49.796 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20240928082930_MarkSegmentProviderIdNonNullable"
+[2026-12-14 13:24:49.842 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20240928082930_MarkSegmentProviderIdNonNullable" was successfully applied
+[2026-12-14 13:24:49.845 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20241020103111_LibraryDbMigration"
+[2026-12-14 13:24:49.937 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20241020103111_LibraryDbMigration" was successfully applied
+[2026-12-14 13:24:49.941 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20241111131257_AddedCustomDataKey"
+[2026-12-14 13:24:49.988 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20241111131257_AddedCustomDataKey" was successfully applied
+[2026-12-14 13:24:49.991 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20241111135439_AddedCustomDataKeyKey"
+[2026-12-14 13:24:50.076 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20241111135439_AddedCustomDataKeyKey" was successfully applied
+[2026-12-14 13:24:50.079 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20241112152323_FixAncestorIdConfig"
+[2026-12-14 13:24:50.166 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20241112152323_FixAncestorIdConfig" was successfully applied
+[2026-12-14 13:24:50.169 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20241112232041_FixMediaStreams"
+[2026-12-14 13:24:50.257 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20241112232041_FixMediaStreams" was successfully applied
+[2026-12-14 13:24:50.260 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20241112234144_FixMediaStreams2"
+[2026-12-14 13:24:50.355 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20241112234144_FixMediaStreams2" was successfully applied
+[2026-12-14 13:24:50.358 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20241113133548_EnforceUniqueItemValue"
+[2026-12-14 13:24:50.400 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20241113133548_EnforceUniqueItemValue" was successfully applied
+[2026-12-14 13:24:50.403 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250202021306_FixedCollation"
+[2026-12-14 13:24:50.523 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250202021306_FixedCollation" was successfully applied
+[2026-12-14 13:24:50.528 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250204092455_MakeStartEndDateNullable"
+[2026-12-14 13:24:50.635 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250204092455_MakeStartEndDateNullable" was successfully applied
+[2026-12-14 13:24:50.638 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250214031148_ChannelIdGuid"
+[2026-12-14 13:24:50.687 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250214031148_ChannelIdGuid" was successfully applied
+[2026-12-14 13:24:50.690 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250326065026_AddInheritedParentalRatingSubValue"
+[2026-12-14 13:24:50.740 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250326065026_AddInheritedParentalRatingSubValue" was successfully applied
+[2026-12-14 13:24:50.743 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250327101120_AddKeyframeData"
+[2026-12-14 13:24:50.790 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250327101120_AddKeyframeData" was successfully applied
+[2026-12-14 13:24:50.792 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250327171413_AddHdr10PlusFlag"
+[2026-12-14 13:24:50.839 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250327171413_AddHdr10PlusFlag" was successfully applied
+[2026-12-14 13:24:50.842 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250331182844_FixAttachmentMigration"
+[2026-12-14 13:24:50.953 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250331182844_FixAttachmentMigration" was successfully applied
+[2026-12-14 13:24:50.956 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250401142247_FixAncestors"
+[2026-12-14 13:24:51.011 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250401142247_FixAncestors" was successfully applied
+[2026-12-14 13:24:51.015 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250405075612_FixItemValuesIndices"
+[2026-12-14 13:24:51.100 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250405075612_FixItemValuesIndices" was successfully applied
+[2026-12-14 13:24:51.105 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250609115616_DetachUserDataInsteadOfDelete"
+[2026-12-14 13:24:51.248 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250609115616_DetachUserDataInsteadOfDelete" was successfully applied
+[2026-12-14 13:24:51.251 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250622170802_BaseItemImageInfoDateModifiedNullable"
+[2026-12-14 13:24:51.386 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250622170802_BaseItemImageInfoDateModifiedNullable" was successfully applied
+[2026-12-14 13:24:51.390 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250714044826_ResetJournalMode"
+[2026-12-14 13:24:51.461 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250714044826_ResetJournalMode" was successfully applied
+[2026-12-14 13:24:51.464 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250913211637_AddProperParentChildRelationBaseItemWithCascade"
+[2026-12-14 13:24:51.637 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250913211637_AddProperParentChildRelationBaseItemWithCascade" was successfully applied
+[2026-12-14 13:24:51.640 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20250925203415_ExtendPeopleMapKey"
+[2026-12-14 13:24:51.753 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20250925203415_ExtendPeopleMapKey" was successfully applied
+[2026-12-14 13:24:51.758 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260113102337_AddLinkedChildrenTable"
+[2026-12-14 13:24:51.817 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260113102337_AddLinkedChildrenTable" was successfully applied
+[2026-12-14 13:24:51.820 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260113203012_ChangeOwnerIdToGuid"
+[2026-12-14 13:24:51.941 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260113203012_ChangeOwnerIdToGuid" was successfully applied
+[2026-12-14 13:24:51.944 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260113233000_AddForeignKeyToOwnerId"
+[2026-12-14 13:24:52.027 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"SqlOperation"' will be attempted while a rebuild of table '"BaseItems"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:52.027 +03:00] [WRN] [11] Microsoft.EntityFrameworkCore.Migrations: An operation of type '"UpdateDataOperation"' will be attempted while a rebuild of table '"BaseItems"' is pending. The database may not be in an expected state. Review the SQL generated by this migration to help diagnose any failures. Consider moving these operations to a subsequent migration.
+[2026-12-14 13:24:52.053 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260113233000_AddForeignKeyToOwnerId" was successfully applied
+[2026-12-14 13:24:52.056 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260113233500_DropExtraIdsColumn"
+[2026-12-14 13:24:52.168 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260113233500_DropExtraIdsColumn" was successfully applied
+[2026-12-14 13:24:52.174 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260116114245_AddLatestItemsDateCreatedIndexes"
+[2026-12-14 13:24:52.235 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260116114245_AddLatestItemsDateCreatedIndexes" was successfully applied
+[2026-12-14 13:24:52.238 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260118182305_AddIndicesToImageInfo"
+[2026-12-14 13:24:52.286 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260118182305_AddIndicesToImageInfo" was successfully applied
+[2026-12-14 13:24:52.289 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260130232147_AddBaseItemNameIndex"
+[2026-12-14 13:24:52.341 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260130232147_AddBaseItemNameIndex" was successfully applied
+[2026-12-14 13:24:52.344 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260206224832_IndexOptimizations"
+[2026-12-14 13:24:52.402 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260206224832_IndexOptimizations" was successfully applied
+[2026-12-14 13:24:52.405 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260215201634_ChangePrimaryVersionIdToGuid"
+[2026-12-14 13:24:52.453 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260215201634_ChangePrimaryVersionIdToGuid" was successfully applied
+[2026-12-14 13:24:52.458 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260308123920_AddTypeCleanNameIndex"
+[2026-12-14 13:24:52.508 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260308123920_AddTypeCleanNameIndex" was successfully applied
+[2026-12-14 13:24:52.511 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260504075755_AddPartialIndexForItemCounts"
+[2026-12-14 13:24:52.563 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260504075755_AddPartialIndexForItemCounts" was successfully applied
+[2026-12-14 13:24:52.566 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260522092303_AddNormalizedUsername"
+[2026-12-14 13:24:52.625 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260522092303_AddNormalizedUsername" was successfully applied
+[2026-12-14 13:24:52.629 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260524120336_AddUniqueNormalizedUsernameIndex"
+[2026-12-14 13:24:52.705 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260524120336_AddUniqueNormalizedUsernameIndex" was successfully applied
+[2026-12-14 13:24:52.709 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260723111547_AllowDuplicatePlaylistChildren"
+[2026-12-14 13:24:52.811 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260723111547_AllowDuplicatePlaylistChildren" was successfully applied
+[2026-12-14 13:24:52.816 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260724185102_AddPrimaryVersionIdIndex"
+[2026-12-14 13:24:52.873 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260724185102_AddPrimaryVersionIdIndex" was successfully applied
+[2026-12-14 13:24:52.875 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260728170000_AddPeopleNameLowerIndex"
+[2026-12-14 13:24:52.928 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260728170000_AddPeopleNameLowerIndex" was successfully applied
+[2026-12-14 13:24:52.931 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260728182152_AddPeopleItemMapCoveringIndex"
+[2026-12-14 13:24:52.982 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260728182152_AddPeopleItemMapCoveringIndex" was successfully applied
+[2026-12-14 13:24:52.985 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260812050902_AddMediaStreamFilterIndex"
+[2026-12-14 13:24:53.039 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260812050902_AddMediaStreamFilterIndex" was successfully applied
+[2026-12-14 13:24:53.041 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20260815063607_RemoveOrphanedUserPermissionsAndPreferences"
+[2026-12-14 13:24:53.181 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20260815063607_RemoveOrphanedUserPermissionsAndPreferences" was successfully applied
+[2026-12-14 13:24:53.184 +03:00] [INF] [11] InternalDatabaseMigration: Perform migration "20261002210711_MakeOwnerIdIndexesPartial"
+[2026-12-14 13:24:53.232 +03:00] [INF] [11] InternalDatabaseMigration: Migration "20261002210711_MakeOwnerIdIndexesPartial" was successfully applied
+[2026-12-14 13:24:53.480 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Saving system configuration
+[2026-12-14 13:24:53.481 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:24:53.488 +03:00] [INF] [11] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "TMDb" "12.4.0.0"
+[2026-12-14 13:24:53.490 +03:00] [INF] [11] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "Studio Images" "12.4.0.0"
+[2026-12-14 13:24:53.491 +03:00] [INF] [11] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "OMDb" "12.4.0.0"
+[2026-12-14 13:24:53.510 +03:00] [INF] [11] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "MusicBrainz" "12.4.0.0"
+[2026-12-14 13:24:53.511 +03:00] [INF] [11] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "ListenBrainz Similarity Provider" "12.4.0.0"
+[2026-12-14 13:24:53.512 +03:00] [INF] [11] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "AudioDB" "12.4.0.0"
+[2026-12-14 13:24:53.588 +03:00] [INF] [11] Emby.Server.Implementations.Library.Search.SearchManager: Registered 0 external search providers: "". Fallback providers: "Database (priority 100)"
+[2026-12-14 13:24:53.592 +03:00] [INF] [11] Jellyfin.Server.Migrations.JellyfinMigrationService: There are 5 migrations for stage AppInitialisation.
+[2026-12-14 13:24:53.593 +03:00] [INF] [11] InternalCodeMigration: Perform migration "20250420090000_AddDefaultPluginRepository"
+[2026-12-14 13:24:53.597 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Saving system configuration
+[2026-12-14 13:24:53.598 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:24:53.599 +03:00] [INF] [11] InternalCodeMigration: Migration "20250420090000_AddDefaultPluginRepository" was successfully applied
+[2026-12-14 13:24:53.605 +03:00] [INF] [11] InternalCodeMigration: Perform migration "20250420110000_ReaddDefaultPluginRepository"
+[2026-12-14 13:24:53.606 +03:00] [INF] [11] InternalCodeMigration: Migration "20250420110000_ReaddDefaultPluginRepository" was successfully applied
+[2026-12-14 13:24:53.610 +03:00] [INF] [11] InternalCodeMigration: Perform migration "20250420160000_AddDefaultCastReceivers"
+[2026-12-14 13:24:53.611 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Saving system configuration
+[2026-12-14 13:24:53.612 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:24:53.613 +03:00] [INF] [11] InternalCodeMigration: Migration "20250420160000_AddDefaultCastReceivers" was successfully applied
+[2026-12-14 13:24:53.617 +03:00] [INF] [11] InternalCodeMigration: Perform migration "20250420170000_UpdateDefaultPluginRepository"
+[2026-12-14 13:24:53.617 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Saving system configuration
+[2026-12-14 13:24:53.618 +03:00] [INF] [11] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:24:53.619 +03:00] [INF] [11] InternalCodeMigration: Migration "20250420170000_UpdateDefaultPluginRepository" was successfully applied
+[2026-12-14 13:24:53.624 +03:00] [INF] [11] InternalCodeMigration: Perform migration "20250420230000_MoveTrickplayFiles"
+[2026-12-14 13:24:54.488 +03:00] [INF] [11] Jellyfin.Server.Migrations.Routines.MoveTrickplayFiles: Checked: 5000 - Moved: 0 - Time: 00:00:00.8619964
+[2026-12-14 13:24:54.488 +03:00] [INF] [11] Jellyfin.Server.Migrations.Routines.MoveTrickplayFiles: Moved 0 items in 00:00:00.8625327
+[2026-12-14 13:24:54.489 +03:00] [INF] [11] InternalCodeMigration: Migration "20250420230000_MoveTrickplayFiles" was successfully applied
+[2026-12-14 13:24:54.494 +03:00] [INF] [11] Main: Attempt to cleanup JellyfinDb backup.
+[2026-12-14 13:24:54.495 +03:00] [INF] [11] Main: Migrations have been applied, optimizing the database... This might take a while
+[2026-12-14 13:24:54.575 +03:00] [INF] [11] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: Not analyzing jellyfin.db, the library holds no items yet
+[2026-12-14 13:24:54.584 +03:00] [INF] [11] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: jellyfin.db optimized successfully!
+[2026-12-14 13:24:54.637 +03:00] [INF] [17] Main: Kestrel is listening on "0.0.0.0"
+[2026-12-14 13:24:56.888 +03:00] [INF] [17] Emby.Server.Implementations.ApplicationHost: Running startup tasks
+[2026-12-14 13:24:57.016 +03:00] [INF] [17] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Generate Trickplay Images" set to fire at 2026-12-15 03:00:00.000 +03:00, which is 13:35:02.9834639 from now.
+[2026-12-14 13:24:57.022 +03:00] [INF] [17] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Extract Chapter Images" set to fire at 2026-12-15 02:00:00.000 +03:00, which is 12:35:02.9778992 from now.
+[2026-12-14 13:24:57.191 +03:00] [INF] [17] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Found ffmpeg version "8.1.3"
+[2026-12-14 13:24:57.274 +03:00] [INF] [17] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "decoders": ["libdav1d", "av1", "av1_cuvid", "av1_qsv", "h264", "h264_qsv", "h264_cuvid", "hevc", "hevc_qsv", "hevc_cuvid", "mpeg2video", "mpeg2_qsv", "mpeg2_cuvid", "mpeg4", "mpeg4_cuvid", "msmpeg4", "vc1_qsv", "vc1_cuvid", "vp8", "libvpx", "vp8_cuvid", "vp8_qsv", "vp9", "libvpx-vp9", "vp9_cuvid", "vp9_qsv", "aac", "ac3", "ac4", "dca", "flac", "mp3", "truehd"]
+[2026-12-14 13:24:57.303 +03:00] [INF] [17] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "encoders": ["libsvtav1", "av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi", "libx264", "h264_amf", "h264_nvenc", "h264_qsv", "h264_v4l2m2m", "h264_vaapi", "libx265", "hevc_amf", "hevc_nvenc", "hevc_qsv", "hevc_vaapi", "mjpeg_qsv", "mjpeg_vaapi", "aac", "libfdk_aac", "ac3", "alac", "dca", "flac", "libmp3lame", "libopus", "truehd", "libvorbis", "srt"]
+[2026-12-14 13:24:57.331 +03:00] [INF] [17] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available filters: ["bwdif_cuda", "bwdif_opencl", "deinterlace_qsv", "deinterlace_vaapi", "flip_vulkan", "hwupload_cuda", "hwupload_vaapi", "libplacebo", "overlay_opencl", "overlay_qsv", "overlay_vaapi", "overlay_vulkan", "overlay_cuda", "procamp_vaapi", "scale_cuda", "scale_opencl", "scale_qsv", "scale_vaapi", "scale_vulkan", "tonemapx", "tonemap_cuda", "tonemap_opencl", "tonemap_vaapi", "transpose_cuda", "transpose_opencl", "transpose_vaapi", "transpose_vulkan", "vpp_qsv", "yadif_cuda", "yadif_opencl", "zscale", "alphasrc"]
+[2026-12-14 13:24:57.712 +03:00] [INF] [17] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available hwaccel types: ["cuda", "vaapi", "qsv", "drm", "opencl", "vulkan", "amf"]
+[2026-12-14 13:24:59.438 +03:00] [INF] [17] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: FFmpeg: "/usr/lib/jellyfin-ffmpeg/ffmpeg"
+[2026-12-14 13:24:59.439 +03:00] [INF] [17] Emby.Server.Implementations.ApplicationHost: ServerId: "756b7a7a186b4508bfdb34272a5cb430"
+[2026-12-14 13:24:59.439 +03:00] [INF] [17] Emby.Server.Implementations.ApplicationHost: Core startup complete
+[2026-12-14 13:24:59.440 +03:00] [INF] [17] Main: Startup complete 0:00:13.7444846
+[2026-12-14 13:25:00.040 +03:00] [INF] [17] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Clean Transcode Directory" Completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:25:01.193 +03:00] [INF] [21] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Update Plugins" Completed after 0 minute(s) and 1 seconds
+[2026-12-14 13:25:23.786 +03:00] [INF] [21] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Saving system configuration
+[2026-12-14 13:25:23.791 +03:00] [INF] [21] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:25:23.872 +03:00] [WRN] [15] Jellyfin.Server.Implementations.Users.UserManager: No users, creating one with username "MyJellyfinUser"
+[2026-12-14 13:25:24.141 +03:00] [WRN] [15] Microsoft.EntityFrameworkCore.Query: The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+[2026-12-14 13:26:21.421 +03:00] [INF] [25] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Saving system configuration
+[2026-12-14 13:26:21.424 +03:00] [INF] [25] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:26:27.966 +03:00] [INF] [4] Jellyfin.Networking.Manager.NetworkManager: Defined LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-12-14 13:26:27.966 +03:00] [INF] [4] Jellyfin.Networking.Manager.NetworkManager: Defined LAN exclusions: []
+[2026-12-14 13:26:27.967 +03:00] [INF] [4] Jellyfin.Networking.Manager.NetworkManager: Used LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-12-14 13:26:27.967 +03:00] [INF] [4] Jellyfin.Networking.Manager.NetworkManager: Filtered interface addresses: ["127.0.0.1", "172.18.0.22"]
+[2026-12-14 13:26:27.967 +03:00] [INF] [4] Jellyfin.Networking.Manager.NetworkManager: Bind Addresses ["0.0.0.0"]
+[2026-12-14 13:26:27.967 +03:00] [INF] [4] Jellyfin.Networking.Manager.NetworkManager: Remote IP filter is "Allowlist"
+[2026-12-14 13:26:27.968 +03:00] [INF] [4] Jellyfin.Networking.Manager.NetworkManager: Filtered subnets: []
+[2026-12-14 13:26:28.938 +03:00] [INF] [26] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Saving system configuration
+[2026-12-14 13:26:28.939 +03:00] [INF] [26] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-12-14 13:26:28.947 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Validating media library
+[2026-12-14 13:26:29.372 +03:00] [WRN] [28] MediaBrowser.Controller.Entities.BaseItem: Library folder "/config/data/playlists" is inaccessible or empty, skipping
+[2026-12-14 13:26:29.420 +03:00] [WRN] [28] MediaBrowser.Controller.Entities.BaseItem: Library folder "/config/data/playlists" is inaccessible or empty, skipping
+[2026-12-14 13:26:29.426 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running 9 post-scan task(s)
+[2026-12-14 13:26:29.426 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 1/9: "SplashscreenPostScanTask"
+[2026-12-14 13:26:29.481 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "SplashscreenPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:29.481 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 2/9: "ArtistsPostScanTask"
+[2026-12-14 13:26:29.552 +03:00] [INF] [28] Emby.Server.Implementations.Library.Validators.ArtistsValidator: Refreshed metadata for 0 new artists out of 0 total
+[2026-12-14 13:26:29.631 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "ArtistsPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:29.631 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 3/9: "CollectionPosterVerifyPostScanTask"
+[2026-12-14 13:26:29.633 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CollectionPosterVerifyPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:29.633 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 4/9: "CollectionPostScanTask"
+[2026-12-14 13:26:29.638 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CollectionPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:29.638 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 5/9: "GenresPostScanTask"
+[2026-12-14 13:26:29.727 +03:00] [INF] [28] Emby.Server.Implementations.Library.Validators.GenresValidator: Refreshed metadata for 0 new genres out of 0 total
+[2026-12-14 13:26:29.809 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "GenresPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:29.809 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 6/9: "MusicGenresPostScanTask"
+[2026-12-14 13:26:29.818 +03:00] [INF] [28] Emby.Server.Implementations.Library.Validators.MusicGenresValidator: Refreshed metadata for 0 new music genres out of 0 total
+[2026-12-14 13:26:29.818 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "MusicGenresPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:29.818 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 7/9: "StudiosPostScanTask"
+[2026-12-14 13:26:29.831 +03:00] [INF] [28] Emby.Server.Implementations.Library.Validators.StudiosValidator: Refreshed metadata for 0 new studios out of 0 total
+[2026-12-14 13:26:29.903 +03:00] [INF] [11] Jellyfin.Api.Auth.CustomAuthenticationHandler: "CustomAuthentication" was not authenticated. Failure message: "Invalid token."
+[2026-12-14 13:26:29.933 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "StudiosPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:29.933 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 8/9: "CleanDatabaseScheduledTask"
+[2026-12-14 13:26:30.049 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CleanDatabaseScheduledTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:30.049 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 9/9: "RefreshDatabaseStatisticsPostScanTask"
+[2026-12-14 13:26:30.052 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "RefreshDatabaseStatisticsPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:30.053 +03:00] [INF] [28] Emby.Server.Implementations.Library.LibraryManager: All post-scan tasks completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:26:30.063 +03:00] [INF] [28] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Сканирование медиатеки" Completed after 0 minute(s) and 1 seconds
+[2026-12-14 13:26:33.361 +03:00] [INF] [28] Jellyfin.Server.Implementations.Users.UserManager: Authentication request for "Adminchik" has succeeded.
+[2026-12-14 13:26:33.362 +03:00] [INF] [28] Emby.Server.Implementations.Session.SessionManager: Current/Max sessions for user "Adminchik": 0/0
+[2026-12-14 13:26:33.365 +03:00] [INF] [28] Emby.Server.Implementations.Session.SessionManager: Creating new access token for user e134161e-1d13-4f1b-b40c-bc57f95fa0b8
+[2026-12-14 13:30:09.147 +03:00] [WRN] [3] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/films" is inaccessible or empty, skipping
+[2026-12-14 13:30:09.147 +03:00] [WRN] [3] MediaBrowser.Controller.Entities.BaseItem: Library folder "/config/data/playlists" is inaccessible or empty, skipping
+[2026-12-14 13:30:10.102 +03:00] [INF] [3] Emby.Server.Implementations.Library.LibraryManager: Validating media library
+[2026-12-14 13:30:10.114 +03:00] [WRN] [3] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/films" is inaccessible or empty, skipping
+[2026-12-14 13:30:10.114 +03:00] [WRN] [3] MediaBrowser.Controller.Entities.BaseItem: Library folder "/config/data/playlists" is inaccessible or empty, skipping
+[2026-12-14 13:30:10.141 +03:00] [WRN] [15] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/films" is inaccessible or empty, skipping
+[2026-12-14 13:30:10.141 +03:00] [WRN] [15] MediaBrowser.Controller.Entities.BaseItem: Library folder "/config/data/playlists" is inaccessible or empty, skipping
+[2026-12-14 13:30:10.141 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running 9 post-scan task(s)
+[2026-12-14 13:30:10.141 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 1/9: "SplashscreenPostScanTask"
+[2026-12-14 13:30:10.148 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "SplashscreenPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.148 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 2/9: "ArtistsPostScanTask"
+[2026-12-14 13:30:10.151 +03:00] [INF] [15] Emby.Server.Implementations.Library.Validators.ArtistsValidator: Refreshed metadata for 0 new artists out of 0 total
+[2026-12-14 13:30:10.153 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "ArtistsPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.153 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 3/9: "CollectionPosterVerifyPostScanTask"
+[2026-12-14 13:30:10.162 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CollectionPosterVerifyPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.162 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 4/9: "CollectionPostScanTask"
+[2026-12-14 13:30:10.162 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CollectionPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.162 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 5/9: "GenresPostScanTask"
+[2026-12-14 13:30:10.165 +03:00] [INF] [15] Emby.Server.Implementations.Library.Validators.GenresValidator: Refreshed metadata for 0 new genres out of 0 total
+[2026-12-14 13:30:10.168 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "GenresPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.168 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 6/9: "MusicGenresPostScanTask"
+[2026-12-14 13:30:10.170 +03:00] [INF] [15] Emby.Server.Implementations.Library.Validators.MusicGenresValidator: Refreshed metadata for 0 new music genres out of 0 total
+[2026-12-14 13:30:10.171 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "MusicGenresPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.171 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 7/9: "StudiosPostScanTask"
+[2026-12-14 13:30:10.173 +03:00] [INF] [15] Emby.Server.Implementations.Library.Validators.StudiosValidator: Refreshed metadata for 0 new studios out of 0 total
+[2026-12-14 13:30:10.175 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "StudiosPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.175 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 8/9: "CleanDatabaseScheduledTask"
+[2026-12-14 13:30:10.178 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CleanDatabaseScheduledTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.178 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 9/9: "RefreshDatabaseStatisticsPostScanTask"
+[2026-12-14 13:30:10.179 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "RefreshDatabaseStatisticsPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.179 +03:00] [INF] [15] Emby.Server.Implementations.Library.LibraryManager: All post-scan tasks completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:10.181 +03:00] [INF] [15] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Сканирование медиатеки" Completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.321 +03:00] [WRN] [21] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/series" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.321 +03:00] [WRN] [21] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/films" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.321 +03:00] [WRN] [21] MediaBrowser.Controller.Entities.BaseItem: Library folder "/config/data/playlists" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.373 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Validating media library
+[2026-12-14 13:30:36.383 +03:00] [WRN] [30] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/series" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.383 +03:00] [WRN] [30] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/films" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.383 +03:00] [WRN] [30] MediaBrowser.Controller.Entities.BaseItem: Library folder "/config/data/playlists" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.425 +03:00] [WRN] [30] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/series" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.425 +03:00] [WRN] [30] MediaBrowser.Controller.Entities.BaseItem: Library folder "/media/films" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.425 +03:00] [WRN] [30] MediaBrowser.Controller.Entities.BaseItem: Library folder "/config/data/playlists" is inaccessible or empty, skipping
+[2026-12-14 13:30:36.425 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running 9 post-scan task(s)
+[2026-12-14 13:30:36.425 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 1/9: "SplashscreenPostScanTask"
+[2026-12-14 13:30:36.432 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "SplashscreenPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.432 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 2/9: "ArtistsPostScanTask"
+[2026-12-14 13:30:36.434 +03:00] [INF] [30] Emby.Server.Implementations.Library.Validators.ArtistsValidator: Refreshed metadata for 0 new artists out of 0 total
+[2026-12-14 13:30:36.436 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "ArtistsPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.436 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 3/9: "CollectionPosterVerifyPostScanTask"
+[2026-12-14 13:30:36.450 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CollectionPosterVerifyPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.450 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 4/9: "CollectionPostScanTask"
+[2026-12-14 13:30:36.450 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CollectionPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.450 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 5/9: "GenresPostScanTask"
+[2026-12-14 13:30:36.456 +03:00] [INF] [30] Emby.Server.Implementations.Library.Validators.GenresValidator: Refreshed metadata for 0 new genres out of 0 total
+[2026-12-14 13:30:36.458 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "GenresPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.458 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 6/9: "MusicGenresPostScanTask"
+[2026-12-14 13:30:36.460 +03:00] [INF] [30] Emby.Server.Implementations.Library.Validators.MusicGenresValidator: Refreshed metadata for 0 new music genres out of 0 total
+[2026-12-14 13:30:36.460 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "MusicGenresPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.460 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 7/9: "StudiosPostScanTask"
+[2026-12-14 13:30:36.463 +03:00] [INF] [30] Emby.Server.Implementations.Library.Validators.StudiosValidator: Refreshed metadata for 0 new studios out of 0 total
+[2026-12-14 13:30:36.464 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "StudiosPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.464 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 8/9: "CleanDatabaseScheduledTask"
+[2026-12-14 13:30:36.467 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "CleanDatabaseScheduledTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.467 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Running post-scan task 9/9: "RefreshDatabaseStatisticsPostScanTask"
+[2026-12-14 13:30:36.467 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: Post-scan task "RefreshDatabaseStatisticsPostScanTask" completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.467 +03:00] [INF] [30] Emby.Server.Implementations.Library.LibraryManager: All post-scan tasks completed after 0 minute(s) and 0 seconds
+[2026-12-14 13:30:36.468 +03:00] [INF] [30] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Сканирование медиатеки" Completed after 0 minute(s) and 0 seconds
