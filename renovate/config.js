@@ -1,10 +1,19 @@
 module.exports = {
   platform: 'forgejo',
   endpoint: 'http://forgejo:3000/api/v1',
-  autodiscover: true,
+
+  repositories: [
+    'Adminchilk_IRL_2007/HomeLabProject',
+  ],
+
+  autodiscover: false,
+  onboarding: false,
+
   gitAuthor: 'Renovate Bot <renovate@homelab.git>',
-  onboarding: true,
-  onboardingConfig: {
-    extends: ['config:recommended'],
+
+  automerge: false,
+
+  dependencyDashboard: {
+    enabled: true,
   },
 };
