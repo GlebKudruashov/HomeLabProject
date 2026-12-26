@@ -8,6 +8,12 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - homelab_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://$$(hostname -i):$${PORT:-7575} || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
 networks:
   homelab_net:
