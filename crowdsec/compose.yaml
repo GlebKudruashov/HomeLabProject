@@ -10,8 +10,6 @@ services:
       GID: "1000"
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/sshd"
       CUSTOM_HOSTNAME: "homelab"
-    ports:
-      - "0.0.0.0:8080:8080"
     volumes:
       - ./acquis.yaml:/etc/crowdsec/acquis.yaml:ro
       - ./data:/var/lib/crowdsec/data/
